@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz Club — Championnat</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-bg"></div>
+
+  <main id="app">
+    <section id="loginView" class="login-shell">
+      <div class="glass-card login-card fade-in">
+        <div class="brand">
+          <div class="brand-icon">QC</div>
+          <div>
+            <h1>Quiz Club</h1>
+            <p>Classements, podiums et championnat du club</p>
+          </div>
+        </div>
+
+        <div class="login-form">
+          <label for="passwordInput">Mot de passe</label>
+          <input id="passwordInput" type="password" placeholder="Entrer le mot de passe" autocomplete="current-password" />
+          <button id="loginBtn" class="primary-btn">Se connecter</button>
+          <p id="loginError" class="error-text hidden">Mot de passe incorrect.</p>
+        </div>
+
+        <p class="small-note">
+          Accès élèves : résultats uniquement. Accès admin : gestion complète.
+        </p>
+      </div>
+    </section>
+
+    <section id="dashboardView" class="hidden">
+      <header class="topbar">
+        <div class="brand mini">
+          <div class="brand-icon">QC</div>
+          <div>
+            <h1>Quiz Club</h1>
+            <p id="modeLabel">Mode élève</p>
+          </div>
+        </div>
+        <nav class="tabs">
+          <button data-tab="overview" class="tab active">Accueil</button>
+          <button data-tab="sessions" class="tab">Quiz</button>
+          <button data-tab="rankings" class="tab">Classements</button>
+          <button data-tab="admin" id="adminTabBtn" class="tab hidden">Admin</button>
+        </nav>
+        <button id="logoutBtn" class="ghost-btn">Déconnexion</button>
+      </header>
+
+      <section id="overview" class="tab-panel active">
+        <div class="hero-card glass-card slide-up">
+          <div>
+            <p class="eyebrow">Championnat en cours</p>
+            <h2>Bienvenue au Quiz Club</h2>
+            <p>Suivez les podiums de chaque séance et le classement général du championnat.</p>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <strong id="studentCount">0</strong>
+              <span>élèves</span>
+            </div>
+            <div>
+              <strong id="sessionCount">0</strong>
+              <span>quiz</span>
+            </div>
+            <div>
+              <strong id="totalPoints">0</strong>
+              <span>points</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid two">
+          <article class="glass-card">
+            <div class="card-header">
+              <h3>Podium général</h3>
+              <span class="pill">Championnat</span>
+            </div>
+            <div id="overallPodium" class="podium"></div>
+          </article>
+
+          <article class="glass-card">
+            <div class="card-header">
+              <h3>Dernier quiz</h3>
+              <span id="lastSessionBadge" class="pill">Aucun</span>
+            </div>
+            <div id="lastSessionPodium" class="podium"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="sessions" class="tab-panel">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">Historique</p>
+            <h2>Résultats par jour de club</h2>
+          </div>
+        </div>
+        <div id="sessionsList" class="sessions-list"></div>
+      </section>
+
+      <section id="rankings" class="tab-panel">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">Championnat</p>
+            <h2>Classements</h2>
+          </div>
+          <div class="filter-row">
+            <button data-filter="all" class="filter-btn active">Général</button>
+            <button data-filter="6eme/5eme" class="filter-btn">6e / 5e</button>
+            <button data-filter="4eme/3eme" class="filter-btn">4e / 3e</button>
+          </div>
+        </div>
+        <div class="glass-card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rang</th>
+                  <th>Élève</th>
+                  <th>Niveau</th>
+                  <th>Quiz joués</th>
+                  <th>Points</th>
+                  <th>Moyenne</th>
+                </tr>
+              </thead>
+              <tbody id="rankingBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="admin" class="tab-panel">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">Administration</p>
+            <h2>Gestion du club</h2>
+          </div>
+        </div>
+
+        <div class="grid two">
+          <article class="glass-card">
+            <h3>Importer un CSV Plickers</h3>
+            <p class="muted">Importez un export CSV de quiz. Le site essaie de reconnaître automatiquement les colonnes nom, prénom, score et pourcentage.</p>
+            <div class="form-grid">
+              <label>
+                Nom du quiz
+                <input id="sessionName" type="text" placeholder="Ex : Quiz culture générale #1" />
+              </label>
+              <label>
+                Date du quiz
+                <input id="sessionDate" type="date" />
+              </label>
+              <label>
+                Fichier CSV
+                <input id="csvFile" type="file" accept=".csv,text/csv" />
+              </label>
+            </div>
+            <button id="importCsvBtn" class="primary-btn">Importer le CSV</button>
+            <p id="importStatus" class="small-note"></p>
+          </article>
+
+          <article class="glass-card">
+            <h3>Ajouter / modifier un élève</h3>
+            <p class="muted">Le tag de niveau permet les classements séparés.</p>
+            <div class="form-grid">
+              <label>
+                Prénom
+                <input id="studentFirstName" type="text" placeholder="Prénom" />
+              </label>
+              <label>
+                Nom
+                <input id="studentLastName" type="text" placeholder="Nom" />
+              </label>
+              <label>
+                Niveau
+                <select id="studentLevel">
+                  <option value="6eme/5eme">6e / 5e</option>
+                  <option value="4eme/3eme">4e / 3e</option>
+                </select>
+              </label>
+            </div>
+            <button id="saveStudentBtn" class="primary-btn">Enregistrer l’élève</button>
+            <p class="small-note">Si l’élève existe déjà, son niveau sera mis à jour.</p>
+          </article>
+        </div>
+
+        <div class="grid two">
+          <article class="glass-card">
+            <h3>Modifier manuellement un résultat</h3>
+            <div class="form-grid">
+              <label>
+                Quiz
+                <select id="manualSessionSelect"></select>
+              </label>
+              <label>
+                Élève
+                <select id="manualStudentSelect"></select>
+              </label>
+              <label>
+                Points
+                <input id="manualPoints" type="number" min="0" step="0.5" placeholder="Points" />
+              </label>
+            </div>
+            <button id="saveManualScoreBtn" class="primary-btn">Modifier le score</button>
+          </article>
+
+          <article class="glass-card">
+            <h3>Mots de passe</h3>
+            <div class="form-grid">
+              <label>
+                Mot de passe admin
+                <input id="adminPasswordInput" type="password" />
+              </label>
+              <label>
+                Mot de passe élèves
+                <input id="studentPasswordInput" type="password" />
+              </label>
+            </div>
+            <button id="savePasswordsBtn" class="primary-btn">Enregistrer les mots de passe</button>
+            <p class="warning-text">V1 statique : les mots de passe sont stockés dans le navigateur. Pour une vraie sécurité en ligne, il faudra une version avec serveur.</p>
+          </article>
+        </div>
+
+        <article class="glass-card">
+          <div class="card-header">
+            <h3>Base de données</h3>
+            <span class="pill">LocalStorage</span>
+          </div>
+          <div class="button-row">
+            <button id="exportDataBtn" class="ghost-btn">Exporter les données JSON</button>
+            <label class="ghost-btn file-label">
+              Importer JSON
+              <input id="importJsonFile" type="file" accept=".json,application/json" />
+            </label>
+            <button id="resetDataBtn" class="danger-btn">Réinitialiser</button>
+          </div>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <template id="emptyStateTemplate">
+    <div class="empty-state">
+      <div>✨</div>
+      <p>Aucune donnée pour le moment.</p>
+    </div>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>

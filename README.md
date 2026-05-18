@@ -1,0 +1,50 @@
+# Quiz Club — V1 statique
+
+Site web de test pour un club de quiz au collège.
+
+## Fonctionnalités
+
+- Connexion par mot de passe admin ou élève
+- Import de fichiers CSV issus de Plickers
+- Podium par quiz
+- Classement général du championnat
+- Classement par niveau : `6eme/5eme` et `4eme/3eme`
+- Ajout/modification manuelle d’élèves
+- Correction manuelle des scores
+- Export/import JSON des données
+- Design doux, arrondi, responsive
+
+## Mots de passe par défaut
+
+- Admin : `admin123`
+- Élèves : `club123`
+
+À modifier dès le premier test dans l’onglet Admin.
+
+## Installation locale
+
+Ouvrir `index.html` dans un navigateur.
+
+## Déploiement GitHub Pages
+
+1. Créer un dépôt GitHub.
+2. Ajouter les fichiers `index.html`, `style.css`, `script.js`.
+3. Aller dans `Settings > Pages`.
+4. Choisir la branche `main` et le dossier `/root`.
+5. Ouvrir l’URL GitHub Pages générée.
+
+## Important sécurité / RGPD
+
+Cette V1 est une maquette statique. Les données sont stockées dans le navigateur avec `localStorage`.
+
+Conséquences :
+- les données ne sont pas partagées entre plusieurs ordinateurs ;
+- les mots de passe ne sont pas une vraie sécurité serveur ;
+- ce n’est pas suffisant pour une version définitive en ligne avec données élèves.
+
+Pour une version réelle, il faudra ajouter :
+- un serveur backend ;
+- une base de données sécurisée ;
+- une authentification côté serveur ;
+- des sauvegardes ;
+- une validation établissement / DPD.
