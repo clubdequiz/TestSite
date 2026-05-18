@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Quiz Club — Championnat</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=1.2.6" />
 </head>
 <body>
   <div class="app-bg"></div>
@@ -23,6 +23,7 @@
         <div class="login-form">
           <label for="passwordInput">Mot de passe</label>
           <input id="passwordInput" type="password" placeholder="Entrer le mot de passe" autocomplete="current-password" />
+          <label class="checkbox-line compact"><input id="showLoginPassword" type="checkbox" /> <span>Afficher le mot de passe</span></label>
           <button id="loginBtn" class="primary-btn">Se connecter</button>
           <p id="loginError" class="error-text hidden">Mot de passe incorrect.</p>
         </div>
@@ -74,13 +75,32 @@
           </div>
         </div>
 
+        <div class="grid two next-info-grid">
+          <article class="glass-card next-quiz-card">
+            <p class="eyebrow">Prochain rendez-vous</p>
+            <h3 id="nextQuizTheme">Prochain quiz à venir</h3>
+            <div class="next-meta">
+              <span id="nextQuizDate">Date à confirmer</span>
+              <span id="nextQuizRoom">Salle à confirmer</span>
+            </div>
+            <button id="addCalendarBtn" class="ghost-btn calendar-btn">📅 Ajouter à mon agenda</button>
+          </article>
+
+          <article class="glass-card reminder-card">
+            <p class="eyebrow">Inscription</p>
+            <h3>Pensez à vous inscrire</h3>
+            <p>Pour participer au prochain quiz, vous pouvez venir voir <strong>Mme DUFOUR</strong> ou <strong>M. THEVENON</strong>, ou vous inscrire directement depuis le site.</p>
+            <button id="openSignupWipBtn" class="primary-btn signup-btn">📝 S’inscrire au prochain quiz</button>
+          </article>
+        </div>
+
         <div class="grid two">
           <article class="glass-card">
             <div class="card-header">
               <h3>Podium général</h3>
               <span class="pill">Championnat</span>
             </div>
-            <div id="overallPodium" class="podium"></div>
+            <div id="overallPodium" class="podium-stage"></div>
           </article>
 
           <article class="glass-card">
@@ -88,7 +108,7 @@
               <h3>Dernier quiz</h3>
               <span id="lastSessionBadge" class="pill">Aucun</span>
             </div>
-            <div id="lastSessionPodium" class="podium"></div>
+            <div id="lastSessionPodium" class="podium-stage"></div>
           </article>
         </div>
       </section>
@@ -97,7 +117,7 @@
         <div class="section-title">
           <div>
             <p class="eyebrow">Historique</p>
-            <h2>Résultats par jour de club</h2>
+            <h2>Résultats par quiz</h2>
           </div>
         </div>
         <div id="sessionsList" class="sessions-list"></div>
@@ -216,15 +236,49 @@
                 Mot de passe admin
                 <input id="adminPasswordInput" type="password" />
               </label>
+              <label class="checkbox-line compact"><input id="showAdminPassword" type="checkbox" /> <span>Afficher le mot de passe admin</span></label>
               <label>
                 Mot de passe élèves
                 <input id="studentPasswordInput" type="password" />
               </label>
+              <label class="checkbox-line compact"><input id="showStudentPassword" type="checkbox" /> <span>Afficher le mot de passe élèves</span></label>
             </div>
             <button id="savePasswordsBtn" class="primary-btn">Enregistrer les mots de passe</button>
             <p class="warning-text">V1 statique : les mots de passe sont stockés dans le navigateur. Pour une vraie sécurité en ligne, il faudra une version avec serveur.</p>
           </article>
         </div>
+
+        <article class="glass-card">
+          <div class="card-header">
+            <h3>Affichage du prochain quiz</h3>
+            <span class="pill">Accueil</span>
+          </div>
+          <div class="form-grid">
+            <label>
+              Thème du prochain quiz
+              <input id="nextQuizThemeInput" type="text" placeholder="Ex : Culture générale, cinéma, sport..." />
+            </label>
+            <label>
+              Date du prochain quiz
+              <input id="nextQuizDateInput" type="date" />
+            </label>
+            <label>
+              Salle
+              <input id="nextQuizRoomInput" type="text" placeholder="Ex : Salle 204" />
+            </label>
+          </div>
+          <button id="saveNextQuizBtn" class="primary-btn">Mettre à jour l’accueil</button>
+        </article>
+
+        <article class="glass-card">
+          <div class="card-header">
+            
+<h3>Gestion des quiz importés</h3>
+            <span class="pill">Administration</span>
+          </div>
+          <p class="muted">Supprimez un quiz importé. Les classements sont recalculés automatiquement.</p>
+          <div id="adminSessionsManager" class="sessions-list"></div>
+        </article>
 
         <article class="glass-card">
           <div class="card-header">
@@ -251,6 +305,79 @@
     </div>
   </template>
 
-  <script src="script.js"></script>
+
+  <div id="rgpdModal" class="modal-overlay hidden">
+    <div class="glass-card modal-card">
+      <p class="eyebrow">Information RGPD</p>
+      <h3>Protection des données</h3>
+      <p class="muted">Le Quiz Club stocke uniquement : nom, prénom, niveau scolaire (6e/5e ou 4e/3e) et résultats aux quiz.</p>
+      <p class="muted">Ces données sont utilisées pour gérer les classements et récompenses du club et sont conservées uniquement pendant l’année scolaire en cours.</p>
+      <p class="muted">L’accès est réservé aux enseignants responsables du club et aux élèves disposant du mot de passe.</p>
+      <label class="checkbox-line"><input id="hideRgpdCheckbox" type="checkbox" /> <span>Ne plus afficher ce message</span></label>
+      <div style="margin-top:18px;">
+        <button id="acceptRgpdBtn" class="primary-btn">J’ai compris</button>
+      </div>
+      <p class="small-note">En vous connectant au site, vous reconnaissez avoir été informé de l’utilisation de ces données.</p>
+    </div>
+  </div>
+
+
+  <div class="version-badge">Version 1.2.6</div>
+  <script src="script.js?v=1.2.6"></script>
+
+  
+  <div id="cheatModal" class="modal-overlay hidden">
+    <div class="glass-card modal-card">
+      <p class="eyebrow">Menu secret</p>
+      <h3>Ajouter des points bonus</h3>
+      <p class="muted">Choisissez un élève et indiquez le nombre de points à ajouter.</p>
+      <div class="form-grid">
+        <label>
+          Élève
+          <select id="cheatStudentSelect"></select>
+        </label>
+        <label>
+          Points à ajouter
+          <input id="cheatPointsInput" type="number" placeholder="Ex : 999" />
+        </label>
+      </div>
+      <div class="button-row">
+        <button id="fakeValidateCheatBtn" class="primary-btn">Valider</button>
+        <button id="closeCheatModalBtn" class="ghost-btn">Annuler</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="cheaterScreen" class="cheater-screen hidden">
+    <div class="cheater-content">
+      <div class="cheater-emoji">🚨</div>
+      <h2>POV : T’es un tricheur.</h2>
+      <p>C’EST PAS BIEN !</p>
+      <button id="backHomeFromCheatBtn" class="ghost-btn">Revenir à l’accueil</button>
+    </div>
+  </div>
+
+  
+  <div id="signupWipModal" class="modal-overlay hidden construction-overlay">
+    <div class="glass-card modal-card construction-card">
+      <div class="construction-tape tape-top">🚧 EN TRAVAUX 🚧 EN TRAVAUX 🚧 EN TRAVAUX 🚧</div>
+      <p class="eyebrow">Inscription en ligne</p>
+      <h3>Fonctionnalité en préparation</h3>
+      <p class="muted">
+        L’inscription directe depuis le site sera disponible dans une prochaine version.
+        En attendant, venez voir <strong>Mme DUFOUR</strong> ou <strong>M. THEVENON</strong> pour vous inscrire au prochain quiz.
+      </p>
+      <div class="construction-icon">🚧</div>
+      <button id="closeSignupWipBtn" class="primary-btn">J’ai compris</button>
+      <div class="construction-tape tape-bottom">🚧 EN TRAVAUX 🚧 EN TRAVAUX 🚧 EN TRAVAUX 🚧</div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    © 2026 Quiz Club — Club pédagogique du Collège Julien Regnier, Brienne-le-Château.<br>
+    Application conçue et développée par <strong>Mme DUFOUR</strong>, professeure documentaliste,
+    et <strong>M. THEVENON</strong>, professeur de SEGPA.
+  </footer>
+
 </body>
 </html>
