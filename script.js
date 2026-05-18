@@ -12,10 +12,12 @@ const defaultData = {
 let data = loadData();
 let currentMode = null;
 let currentRankingFilter = "all";
+const RGPD_DISMISSED_KEY = "quizclub_rgpd_dismissed";
 
 document.addEventListener("DOMContentLoaded", () => {
   setToday();
   bindEvents();
+  maybeShowRgpdModal();
   renderAll();
 });
 
@@ -66,6 +68,28 @@ function bindEvents() {
   document.getElementById("exportDataBtn").addEventListener("click", exportData);
   document.getElementById("importJsonFile").addEventListener("change", importJson);
   document.getElementById("resetDataBtn").addEventListener("click", resetData);
+  const acceptBtn = document.getElementById("acceptRgpdBtn");
+  if (acceptBtn) acceptBtn.addEventListener("click", acceptRgpdModal);
+}
+
+
+function maybeShowRgpdModal() {
+  const modal = document.getElementById("rgpdModal");
+  if (!modal) return;
+  if (localStorage.getItem(RGPD_DISMISSED_KEY) !== "true") {
+    modal.classList.remove("hidden");
+  } else {
+    modal.classList.add("hidden");
+  }
+}
+
+function acceptRgpdModal() {
+  const checkbox = document.getElementById("hideRgpdCheckbox");
+  const modal = document.getElementById("rgpdModal");
+  if (checkbox && checkbox.checked) {
+    localStorage.setItem(RGPD_DISMISSED_KEY, "true");
+  }
+  if (modal) modal.classList.add("hidden");
 }
 
 function login() {
@@ -345,6 +369,7 @@ function saveStudent() {
   saveData();
 }
 
+
 async function importCsv() {
   const file = document.getElementById("csvFile").files[0];
   const name = document.getElementById("sessionName").value.trim() || `Quiz du ${formatDate(document.getElementById("sessionDate").value)}`;
@@ -355,13 +380,36 @@ async function importCsv() {
 
   const text = await file.text();
   const rows = parseCsv(text);
+
   if (rows.length < 2) {
     status.textContent = "CSV vide ou illisible.";
     return;
   }
 
-  const headers = rows[0].map(h => h.trim());
-  const records = rows.slice(1).map(row => objectFromRow(headers, row)).filter(Boolean);
+  // Recherche de la ligne d'en-tête Plickers
+  const headerIndex = rows.findIndex(row => {
+    const normalized = row.map(cell => normalizeHeader(cell));
+    return normalized.includes("first name") && normalized.includes("score");
+  });
+
+  if (headerIndex === -1) {
+    status.textContent = "Impossible de trouver l'en-tête du fichier Plickers.";
+    return;
+  }
+
+  const headers = rows[headerIndex].map(h => h.trim());
+  const firstNameCol = headers.findIndex(h => normalizeHeader(h) === "first name");
+  const scoreCol = headers.findIndex(h => normalizeHeader(h) === "score");
+
+  const records = rows.slice(headerIndex + 1)
+    .filter(row => row.some(cell => String(cell).trim() !== ""))
+    .filter(row => {
+      const first = String(row[firstNameCol] || "").trim();
+      const score = String(row[scoreCol] || "").trim();
+      return first !== "" && /\d/.test(score);
+    })
+    .map(row => objectFromRow(headers, row));
+
   const results = [];
 
   records.forEach(record => {

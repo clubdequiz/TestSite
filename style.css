@@ -409,3 +409,31 @@ th {
   .grid.two, .podium { grid-template-columns: 1fr; }
   .podium-card.rank-1 { transform: none; }
 }
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.35);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  z-index: 1000;
+}
+.modal-card {
+  width: min(680px, 100%);
+}
+
+.version-badge {
+  position: fixed;
+  right: 14px;
+  bottom: 10px;
+  font-size: 12px;
+  color: rgba(23, 32, 51, 0.55);
+  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(17,24,39,.08);
+  padding: 4px 10px;
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+  z-index: 2000;
+}

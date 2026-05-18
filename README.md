@@ -48,3 +48,12 @@ Pour une version réelle, il faudra ajouter :
 - une authentification côté serveur ;
 - des sauvegardes ;
 - une validation établissement / DPD.
+
+
+## Nouveautés V1.2
+- Import CSV compatible avec le format réel des exports Plickers
+- Pop-up RGPD au premier accès
+- Option « Ne plus afficher ce message »
+
+- Version 1.2.1 affichée en bas à droite
+- Import Plickers corrigé avec filtrage des lignes intermédiaires
