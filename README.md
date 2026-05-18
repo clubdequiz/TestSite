@@ -48,3 +48,28 @@ Pour une version réelle, il faudra ajouter :
 - une authentification côté serveur ;
 - des sauvegardes ;
 - une validation établissement / DPD.
+
+
+## Nouveautés V1.2
+- Import CSV compatible avec le format réel des exports Plickers
+- Pop-up RGPD au premier accès
+- Option « Ne plus afficher ce message »
+
+- Version 1.2.1 affichée en bas à droite
+- Import Plickers corrigé avec filtrage des lignes intermédiaires
+
+
+## Nouveautés V1.2.2
+- Correction de l’encodage CSV Plickers pour les accents
+- Casse française améliorée pour les prénoms et noms
+- Badge version renforcé
+- Podiums visuels sur l’accueil
+- Bloc prochain quiz administrable
+- Encart inscription Mme DUFOUR / M. THEVENON
+- Case RGPD mieux alignée
+
+
+## Nouveautés V1.2.3
+- Affichage des podiums corrigé sur smartphone
+- Affichage ordinateur conservé
+- Cache busting CSS/JS ajouté avec `?v=1.2.3`
