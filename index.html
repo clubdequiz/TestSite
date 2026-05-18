@@ -251,6 +251,24 @@
     </div>
   </template>
 
+
+  <div id="rgpdModal" class="modal-overlay hidden">
+    <div class="glass-card modal-card">
+      <p class="eyebrow">Information RGPD</p>
+      <h3>Protection des données</h3>
+      <p class="muted">Le Quiz Club stocke uniquement : nom, prénom, niveau scolaire (6e/5e ou 4e/3e) et résultats aux quiz.</p>
+      <p class="muted">Ces données sont utilisées pour gérer les classements et récompenses du club et sont conservées uniquement pendant l’année scolaire en cours.</p>
+      <p class="muted">L’accès est réservé aux enseignants responsables du club et aux élèves disposant du mot de passe.</p>
+      <label><input id="hideRgpdCheckbox" type="checkbox" style="width:auto; margin-right:8px;" /> Ne plus afficher ce message</label>
+      <div style="margin-top:18px;">
+        <button id="acceptRgpdBtn" class="primary-btn">J’ai compris</button>
+      </div>
+      <p class="small-note">En vous connectant au site, vous reconnaissez avoir été informé de l’utilisation de ces données.</p>
+    </div>
+  </div>
+
+
+  <div class="version-badge">Version 1.2.1</div>
   <script src="script.js"></script>
 </body>
 </html>
