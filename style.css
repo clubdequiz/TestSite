@@ -409,3 +409,17 @@ th {
   .grid.two, .podium { grid-template-columns: 1fr; }
   .podium-card.rank-1 { transform: none; }
 }
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.35);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  z-index: 1000;
+}
+.modal-card {
+  width: min(680px, 100%);
+}

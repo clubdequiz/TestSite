@@ -12,10 +12,12 @@ const defaultData = {
 let data = loadData();
 let currentMode = null;
 let currentRankingFilter = "all";
+const RGPD_DISMISSED_KEY = "quizclub_rgpd_dismissed";
 
 document.addEventListener("DOMContentLoaded", () => {
   setToday();
   bindEvents();
+  maybeShowRgpdModal();
   renderAll();
 });
 
@@ -66,6 +68,26 @@ function bindEvents() {
   document.getElementById("exportDataBtn").addEventListener("click", exportData);
   document.getElementById("importJsonFile").addEventListener("change", importJson);
   document.getElementById("resetDataBtn").addEventListener("click", resetData);
+  const acceptBtn = document.getElementById("acceptRgpdBtn");
+  if (acceptBtn) acceptBtn.addEventListener("click", acceptRgpdModal);
+}
+
+
+function maybeShowRgpdModal() {
+  const modal = document.getElementById("rgpdModal");
+  if (!modal) return;
+  if (localStorage.getItem(RGPD_DISMISSED_KEY) !== "true") {
+    modal.classList.remove("hidden");
+  }
+}
+
+function acceptRgpdModal() {
+  const checkbox = document.getElementById("hideRgpdCheckbox");
+  const modal = document.getElementById("rgpdModal");
+  if (checkbox && checkbox.checked) {
+    localStorage.setItem(RGPD_DISMISSED_KEY, "true");
+  }
+  if (modal) modal.classList.add("hidden");
 }
 
 function login() {
@@ -360,8 +382,21 @@ async function importCsv() {
     return;
   }
 
-  const headers = rows[0].map(h => h.trim());
-  const records = rows.slice(1).map(row => objectFromRow(headers, row)).filter(Boolean);
+  let headerIndex = rows.findIndex(row => {
+    const normalized = row.map(cell => normalizeHeader(cell));
+    return normalized.includes("first name") && normalized.includes("score");
+  });
+
+  if (headerIndex === -1) {
+    status.textContent = "Impossible de trouver l'en-tête du fichier Plickers.";
+    return;
+  }
+
+  const headers = rows[headerIndex].map(h => h.trim());
+  const records = rows.slice(headerIndex + 1)
+    .filter(row => row.some(cell => String(cell).trim() !== ""))
+    .map(row => objectFromRow(headers, row))
+    .filter(Boolean);
   const results = [];
 
   records.forEach(record => {
