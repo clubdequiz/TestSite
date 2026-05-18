@@ -48,3 +48,43 @@ Pour une version réelle, il faudra ajouter :
 - une authentification côté serveur ;
 - des sauvegardes ;
 - une validation établissement / DPD.
+
+
+## Nouveautés V1.2
+- Import CSV compatible avec le format réel des exports Plickers
+- Pop-up RGPD au premier accès
+- Option « Ne plus afficher ce message »
+
+- Version 1.2.1 affichée en bas à droite
+- Import Plickers corrigé avec filtrage des lignes intermédiaires
+
+
+## Nouveautés V1.2.2
+- Correction de l’encodage CSV Plickers pour les accents
+- Casse française améliorée pour les prénoms et noms
+- Badge version renforcé
+- Podiums visuels sur l’accueil
+- Bloc prochain quiz administrable
+- Encart inscription Mme DUFOUR / M. THEVENON
+- Case RGPD mieux alignée
+
+
+## Nouveautés V1.2.3
+- Affichage des podiums corrigé sur smartphone
+- Affichage ordinateur conservé
+- Cache busting CSS/JS ajouté avec `?v=1.2.3`
+
+
+## Nouveautés V1.2.4
+- Calendrier pour la date du prochain quiz
+- Résultats par quiz
+- Footer légal
+- Suppression des quiz importés
+
+
+## Nouveautés V1.2.5
+- Bouton « Ajouter à mon agenda » générant un fichier `.ics`
+- Événement : Club de Quiz - thème du jour, de 12h30 à 13h30
+- Cases « Afficher le mot de passe » sur la connexion et dans l’admin
+- Easter egg anti-triche sans modification réelle des scores
+- Cache busting mis à jour en `?v=1.2.5`
