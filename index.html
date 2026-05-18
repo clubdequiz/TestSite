@@ -74,13 +74,30 @@
           </div>
         </div>
 
+        <div class="grid two next-info-grid">
+          <article class="glass-card next-quiz-card">
+            <p class="eyebrow">Prochain rendez-vous</p>
+            <h3 id="nextQuizTheme">Prochain quiz à venir</h3>
+            <div class="next-meta">
+              <span id="nextQuizDate">Date à confirmer</span>
+              <span id="nextQuizRoom">Salle à confirmer</span>
+            </div>
+          </article>
+
+          <article class="glass-card reminder-card">
+            <p class="eyebrow">Inscription</p>
+            <h3>Pensez à vous inscrire</h3>
+            <p>Pour participer au prochain quiz, contactez <strong>Mme DUFOUR</strong> ou <strong>M. THEVENON</strong>.</p>
+          </article>
+        </div>
+
         <div class="grid two">
           <article class="glass-card">
             <div class="card-header">
               <h3>Podium général</h3>
               <span class="pill">Championnat</span>
             </div>
-            <div id="overallPodium" class="podium"></div>
+            <div id="overallPodium" class="podium-stage"></div>
           </article>
 
           <article class="glass-card">
@@ -88,7 +105,7 @@
               <h3>Dernier quiz</h3>
               <span id="lastSessionBadge" class="pill">Aucun</span>
             </div>
-            <div id="lastSessionPodium" class="podium"></div>
+            <div id="lastSessionPodium" class="podium-stage"></div>
           </article>
         </div>
       </section>
@@ -228,6 +245,28 @@
 
         <article class="glass-card">
           <div class="card-header">
+            <h3>Affichage du prochain quiz</h3>
+            <span class="pill">Accueil</span>
+          </div>
+          <div class="form-grid">
+            <label>
+              Thème du prochain quiz
+              <input id="nextQuizThemeInput" type="text" placeholder="Ex : Culture générale, cinéma, sport..." />
+            </label>
+            <label>
+              Date du prochain quiz
+              <input id="nextQuizDateInput" type="text" placeholder="Ex : Jeudi 6 juin à 12h45" />
+            </label>
+            <label>
+              Salle
+              <input id="nextQuizRoomInput" type="text" placeholder="Ex : Salle 204" />
+            </label>
+          </div>
+          <button id="saveNextQuizBtn" class="primary-btn">Mettre à jour l’accueil</button>
+        </article>
+
+        <article class="glass-card">
+          <div class="card-header">
             <h3>Base de données</h3>
             <span class="pill">LocalStorage</span>
           </div>
@@ -251,6 +290,24 @@
     </div>
   </template>
 
+
+  <div id="rgpdModal" class="modal-overlay hidden">
+    <div class="glass-card modal-card">
+      <p class="eyebrow">Information RGPD</p>
+      <h3>Protection des données</h3>
+      <p class="muted">Le Quiz Club stocke uniquement : nom, prénom, niveau scolaire (6e/5e ou 4e/3e) et résultats aux quiz.</p>
+      <p class="muted">Ces données sont utilisées pour gérer les classements et récompenses du club et sont conservées uniquement pendant l’année scolaire en cours.</p>
+      <p class="muted">L’accès est réservé aux enseignants responsables du club et aux élèves disposant du mot de passe.</p>
+      <label class="checkbox-line"><input id="hideRgpdCheckbox" type="checkbox" /> <span>Ne plus afficher ce message</span></label>
+      <div style="margin-top:18px;">
+        <button id="acceptRgpdBtn" class="primary-btn">J’ai compris</button>
+      </div>
+      <p class="small-note">En vous connectant au site, vous reconnaissez avoir été informé de l’utilisation de ces données.</p>
+    </div>
+  </div>
+
+
+  <div class="version-badge">Version 1.2.2</div>
   <script src="script.js"></script>
 </body>
 </html>
